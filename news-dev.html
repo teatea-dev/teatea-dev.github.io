@@ -22,8 +22,8 @@
 <h1>TeaTea からのお知らせ</h1>
 
 <!-- お知らせ 7件目 -->
-<div class="news-item">
-    <div class="news-meta">
+<div class="news-item" data-publish-at="2026-12-11T00:00:00+09:00" style="display: none;">
+  <div class="news-meta">
     <span>2026年12月12日</span>
   </div>
   <h2 class="news-title">✨ 「ニックネーム設定」および「サブ言語設定」を追加しました！</h2>
@@ -201,6 +201,19 @@
     </p>    
   </div>
 </div>
+
+<!-- 公開日時判定スクリプト -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const now = new Date();
+    document.querySelectorAll("[data-publish-at]").forEach((el) => {
+      const publishAt = new Date(el.getAttribute("data-publish-at"));
+      if (now >= publishAt) {
+        el.style.display = "";
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
